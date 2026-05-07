@@ -137,33 +137,65 @@ Desplegados en **Polygon Amoy Testnet** (Octubre 2025).
 
 ---
 
-## Desarrollo Local
+## Development Setup
+
+### Prerequisites
+- Node.js 18+ (for `npx` commands)
+- Git
+- Web browser (Chrome/Firefox/Safari recommended)
+
+### Quick Start
 
 ```bash
-# Clonar
+# Clone the repository
 git clone https://github.com/INDIGOAZUL/la-tanda-web.git
 cd la-tanda-web
 
-# Frontend (archivos estaticos)
-# Abrir cualquier .html en el navegador o servir con:
+# Serve locally
 npx serve .
 
-# Smart contracts
+# Open in browser at http://localhost:3000
+# Or open any .html file directly
+```
+
+### Smart Contracts (Optional)
+
+```bash
 cd smart-contracts
 npm install
 npx hardhat compile
 npx hardhat test
 ```
 
-> **Nota:** El backend (API + DB) corre en el servidor de produccion. Para desarrollo backend se requiere acceso SSH al servidor.
+### Environment Variables
+
+Copy `.env.example` to `.env` and configure:
+
+```bash
+cp .env.example .env
+```
+
+Key variables:
+- `API_URL` — Backend API endpoint (default: production)
+- `CHAIN_RPC` — La Tanda Chain RPC URL
+
+### Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| Port 3000 in use | Run `npx serve . -l 3001` |
+| CORS errors | Locally some features need production backend |
+| Missing fonts/assets | Serve from project root, not a subdirectory |
+
+> **Note:** The backend (API + PostgreSQL + Redis) runs on the production server. Backend development requires SSH access.
 
 ---
 
-## Estructura del Proyecto
+## Project Structure
 
 ```
 la-tanda-web/
-├── *.html                        # 30+ paginas frontend (home-dashboard, explorar, etc.)
+├── *.html                        # 30+ frontend pages (home-dashboard, explorar, etc.)
 ├── marketplace-social.js         # Marketplace SPA (AT ROOT, not in js/)
 ├── marketplace-social.html       # Marketplace HTML (AT ROOT)
 ├── js/
@@ -198,7 +230,16 @@ la-tanda-web/
 └── DEVELOPER-QUICKSTART.md       # Quick setup guide
 ```
 
-> **Important:** `marketplace-social.js` lives at the root alongside the HTML files, NOT inside `js/`. The `SocialFeed` module lives at `js/hub/social-feed.js`. Getting file paths wrong is the #1 reason PRs are rejected.
+### Key File Locations
+
+| File | Location | Description |
+|------|----------|-------------|
+| `marketplace-social.js` | Root directory | Marketplace SPA entry point (177KB) |
+| `integrated-api-complete-95-endpoints.js` | Root directory | Main API file (220+ endpoints, 1.3MB) |
+| `SocialFeed` singleton | `js/hub/social-feed.js` | Social feed module |
+| API spec | `docs/swagger/openapi.json` | OpenAPI specification |
+
+> **Important:** `marketplace-social.js` lives at the root alongside HTML files, NOT inside `js/`. Getting file paths wrong is the #1 reason PRs are rejected.
 
 ---
 
