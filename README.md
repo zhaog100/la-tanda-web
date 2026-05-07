@@ -159,6 +159,28 @@ npx hardhat test
 
 ---
 
+## Development Setup (English)
+
+```bash
+# Clone the repository
+git clone https://github.com/INDIGOAZUL/la-tanda-web.git
+cd la-tanda-web
+
+# Frontend (static files)
+# Open any .html in browser or serve with:
+npx serve .
+
+# Smart contracts
+cd smart-contracts
+npm install
+npx hardhat compile
+npx hardhat test
+```
+
+> **Note:** The backend (API + DB) runs on the production server. For backend development, SSH access to the server is required.
+
+---
+
 ## Estructura del Proyecto
 
 ```
