@@ -139,23 +139,90 @@ Desplegados en **Polygon Amoy Testnet** (Octubre 2025).
 
 ## Desarrollo Local
 
+### Requisitos Previos
+
+| Herramienta | Version | Proposito |
+|------------|---------|-----------|
+| Node.js | 18+ | Servir archivos localmente |
+| npm | 9+ | Gestionar paquetes |
+| Git | cualquier | Control de versiones |
+| Navegador | Chrome/Firefox/Safari | Testing |
+
+### 1. Fork y Clonar
+
 ```bash
-# Clonar
-git clone https://github.com/INDIGOAZUL/la-tanda-web.git
+git clone https://github.com/YOUR_GITHUB_USERNAME/la-tanda-web.git
 cd la-tanda-web
+```
 
-# Frontend (archivos estaticos)
-# Abrir cualquier .html en el navegador o servir con:
-npx serve .
+### 2. Servir Archivos Estaticos (Frontend)
 
-# Smart contracts
+```bash
+# Opcion A: npx (recomendado, sin instalacion)
+npx serve . -l 3000
+
+# Opcion B: Python
+python3 -m http.server 3000
+
+# Opcion C: Live Server (VS Code)
+# Instalar extension "Live Server" y hacer clic en "Go Live"
+```
+
+Luego abre [http://localhost:3000](http://localhost:3000) en tu navegador.
+
+> **Importante:** El frontend es **100% archivos estaticos**. Todas las llamadas API van al servidor de produccion en `latanda.online`. No necesitas ningun servicio local adicional.
+
+### 3. Smart Contracts (Opcional)
+
+```bash
 cd smart-contracts
 npm install
 npx hardhat compile
 npx hardhat test
 ```
 
-> **Nota:** El backend (API + DB) corre en el servidor de produccion. Para desarrollo backend se requiere acceso SSH al servidor.
+> **Nota:** Los contratos ya estan desplegados en Polygon Amoy Testnet. Solo necesitas el entorno local si vas a modificar los contratos.
+
+### 4. Hacer Cambios
+
+1. Lee la guia de patrones en [CONTRIBUTING.md](./CONTRIBUTING.md)
+2. Explora los archivos HTML/JS/CSS
+3. Abre la consola del navegador (F12) para ver errores
+4. Verifica endpoints en [latanda.online/docs](https://latanda.online/docs)
+
+### Solucion de Problemas Comunes
+
+| Problema | Solucion |
+|----------|----------|
+| Pagina en blanco | Verifica que estas sirviendo desde la raiz del proyecto, no desde un subdirectorio |
+| Error 401 en API | Los endpoints requieren token JWT. Obtenlo desde latanda.online > Dev Tools > localStorage |
+| CORS errors | El frontend usa `fetch()` relativo. Asegurate de que `npx serve` este corriendo |
+| Cambios no aparecen | Haz hard refresh (Ctrl+Shift+R / Cmd+Shift+R) o limpia cache |
+| `marketplace-social.js` no carga | Verifica que esta en la **raiz** del proyecto, NO en `js/` |
+| `SocialFeed` undefined | El modulo vive en `js/hub/social-feed.js`. Verifica la ruta correcta |
+
+### Dev Tools (Production API)
+
+```bash
+# Obtener token de prueba
+# 1. Abre https://latanda.online en el navegador
+# 2. Inicia sesion
+# 3. Abre DevTools (F12) > Application > Local Storage > auth_token
+
+# Probar endpoints directamente
+curl -H "Authorization: Bearer YOUR_TOKEN" \
+  https://latanda.online/api/groups/list?limit=10
+```
+
+### Recursos para Desarrolladores
+
+| Recurso | URL |
+|---------|-----|
+| Dev Portal (sandbox, SDK, WebSocket) | [latanda.online/dev-dashboard.html](https://latanda.online/dev-dashboard.html) |
+| API Docs (Swagger UI) | [latanda.online/docs](https://latanda.online/docs) |
+| Chain Explorer | [latanda.online/chain](https://latanda.online/chain/) |
+| Contribuir | [CONTRIBUTING.md](./CONTRIBUTING.md) |
+| Quickstart | [DEVELOPER-QUICKSTART.md](./DEVELOPER-QUICKSTART.md) |
 
 ---
 
@@ -258,4 +325,4 @@ MIT — Ver [LICENSE](./LICENSE)
 
 Construido desde Roatan, Honduras. Inclusion financiera a traves de tecnologia y comunidad.
 
-*Ultima actualizacion: Marzo 3, 2026*
+*Ultima actualizacion: Mayo 7, 2026 — Documentacion de desarrollo local expandida (bounty #50)*
